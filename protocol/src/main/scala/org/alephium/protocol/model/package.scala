@@ -16,12 +16,13 @@
 
 package org.alephium.protocol
 
+import org.alephium.protocol.vm.GasBox
 import org.alephium.util.Bytes.byteStringOrdering
 
 package object model {
   val cliqueIdLength: Int = PublicKey.length
 
-  val minimalGas: Int = 100000
+  val minimalGas: GasBox = GasBox.unsafe(100000)
 
   type TokenId    = Hash
   type ContractId = Hash
