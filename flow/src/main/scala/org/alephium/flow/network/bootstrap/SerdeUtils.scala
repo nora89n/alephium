@@ -16,9 +16,7 @@
 
 package org.alephium.flow.network.bootstrap
 
-import akka.util.ByteString
-
-import org.alephium.serde.{Serde, SerdeError, SerdeResult}
+import org.alephium.serde.{Serde, SerdeError, SerdeResult, Staging}
 
 trait SerdeUtils {
   implicit val peerInfoSerde: Serde[PeerInfo]          = PeerInfo._serde
@@ -26,7 +24,7 @@ trait SerdeUtils {
 }
 
 object SerdeUtils {
-  def unwrap[T](deserResult: SerdeResult[(T, ByteString)]): SerdeResult[Option[(T, ByteString)]] = {
+  def unwrap[T](deserResult: SerdeResult[Staging[T]]): SerdeResult[Option[Staging[T]]] = {
     deserResult match {
       case Right(pair)                        => Right(Some(pair))
       case Left(_: SerdeError.NotEnoughBytes) => Right(None)
