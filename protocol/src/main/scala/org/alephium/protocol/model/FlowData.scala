@@ -27,7 +27,9 @@ trait FlowData {
 
   def hash: Hash
 
-  def chainIndex(implicit config: GroupConfig): ChainIndex
+  def chainIndex(implicit config: GroupConfig): ChainIndex = {
+    ChainIndex.from(hash)
+  }
 
   def isGenesis: Boolean
 
@@ -35,5 +37,5 @@ trait FlowData {
 
   def uncleHash(toIndex: GroupIndex)(implicit config: GroupConfig): Hash
 
-  def shortHex: String
+  def shortHex: String = hash.shortHex
 }
