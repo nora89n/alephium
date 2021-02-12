@@ -18,10 +18,10 @@ package org.alephium.flow
 
 import akka.actor.Props
 
-import org.alephium.util.{BaseActor, Duration}
+import org.alephium.util.{BaseActor, Duration, EventStream}
 
 object FlowMonitor {
-  sealed trait Command
+  sealed trait Command extends EventStream.Event
   case object Shutdown extends Command
 
   val shutdownTimeout: Duration = Duration.ofSecondsUnsafe(10)
@@ -29,9 +29,9 @@ object FlowMonitor {
   def props(shutdown: => Unit): Props = Props(new FlowMonitor(shutdown))
 }
 
-class FlowMonitor(shutdown: => Unit) extends BaseActor {
+class FlowMonitor(shutdown: => Unit) extends BaseActor with EventStream.Subscriber {
   override def preStart(): Unit = {
-    require(context.system.eventStream.subscribe(self, classOf[FlowMonitor.Command]))
+    subscribe(self, classOf[FlowMonitor.Command])
   }
 
   override def receive: Receive = {
