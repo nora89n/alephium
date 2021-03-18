@@ -18,12 +18,15 @@ package org.alephium.flow
 
 import org.alephium.util.Duration
 
+// scalastyle:off magic.number
 package object network {
+  val maxOutboundConnectionsPerGroup: Int = 10
+  val maxInboundConnectionsPerGroup: Int  = 40
+
   val fastScanPeriod: Duration = Duration.ofMinutesUnsafe(1)
 
-  // scalastyle:off magic.number
   val syncFrequency: Duration        = Duration.ofSecondsUnsafe(2)
   val syncCleanupFrequency: Duration = Duration.ofSecondsUnsafe(30)
   val syncExpiryPeriod: Duration     = Duration.ofMinutesUnsafe(2)
-  // scalastyle:on magic.number
 }
+// scalastyle:on magic.number
