@@ -30,6 +30,7 @@ trait WalletDocumentation extends WalletEndpoints {
     listWallets,
     lockWallet,
     unlockWallet,
+    deleteWallet,
     getBalances,
     transfer,
     getAddresses,
