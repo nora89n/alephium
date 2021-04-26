@@ -22,7 +22,8 @@ import org.alephium.protocol.model.{ContractOutputRef, TxInput, TxOutputRef}
 import org.alephium.protocol.vm.UnlockScript
 import org.alephium.serde.serialize
 
-final case class Input(outputRef: OutputRef, unlockScript: Option[ByteString])
+@SuppressWarnings(Array("org.wartremover.warts.DefaultArguments"))
+final case class Input(outputRef: OutputRef, unlockScript: Option[ByteString] = None)
 
 object Input {
   def apply(outputRef: TxOutputRef, unlockScript: UnlockScript): Input = {
