@@ -19,7 +19,7 @@ package org.alephium.protocol.vm
 trait CostStrategy {
   var gasRemaining: GasBox
 
-  def chargeGas(instr: GasSimple): ExeResult[Unit] = chargeGas(instr.gas)
+  def chargeGas(instr: GasSimple): ExeResult[Unit] = chargeGas(instr.gas())
 
   def chargeGasWithSize(instr: GasFormula, size: Int): ExeResult[Unit] = {
     chargeGas(instr.gas(size))
@@ -29,7 +29,7 @@ trait CostStrategy {
 
   def chargeContractUpdate(): ExeResult[Unit] = chargeGas(GasSchedule.contractUpdateGas)
 
-  def chargeGas(gas: Int): ExeResult[Unit] = {
+  def chargeGas(gas: GasBox): ExeResult[Unit] = {
     gasRemaining.use(gas).map(gasRemaining = _)
   }
 }
