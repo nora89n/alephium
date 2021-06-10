@@ -17,7 +17,7 @@
 package org.alephium.api.model
 
 import org.alephium.protocol.BlockHash
-import org.alephium.protocol.model.{Block, BlockHeader, NetworkType}
+import org.alephium.protocol.model.{Block, NetworkType}
 import org.alephium.util.{AVector, TimeStamp}
 
 @SuppressWarnings(Array("org.wartremover.warts.DefaultArguments"))
@@ -28,23 +28,17 @@ final case class BlockEntry(
     chainTo: Int,
     height: Int,
     deps: AVector[BlockHash],
-    transactions: Option[AVector[Tx]] = None
+    transactions: AVector[Tx]
 )
 object BlockEntry {
-  def from(header: BlockHeader, height: Int): BlockEntry = {
-    BlockEntry(
-      hash = header.hash,
-      timestamp = header.timestamp,
-      chainFrom = header.chainIndex.from.value,
-      chainTo = header.chainIndex.to.value,
-      height = height,
-      deps = header.blockDeps.deps,
-      transactions = None
-    )
-  }
-
   def from(block: Block, height: Int, networkType: NetworkType): BlockEntry =
-    from(block.header, height)
-      .copy(transactions = Some(block.transactions.map(Tx.from(_, networkType))))
-
+    BlockEntry(
+      hash = block.header.hash,
+      timestamp = block.header.timestamp,
+      chainFrom = block.header.chainIndex.from.value,
+      chainTo = block.header.chainIndex.to.value,
+      height = height,
+      deps = block.header.blockDeps.deps,
+      transactions = block.transactions.map(Tx.from(_, networkType))
+    )
 }
