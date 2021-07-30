@@ -19,7 +19,7 @@ package org.alephium.protocol.message
 import org.alephium.protocol.model.Version
 import org.alephium.serde.Serde
 
-final case class Header(version: Version)
+final case class Header(version: Version) extends AnyVal
 
 object Header {
   implicit val serde: Serde[Header] = Version.serde
