@@ -16,19 +16,19 @@
 
 package org.alephium.protocol.message
 
-import org.alephium.protocol.model.Version
+import org.alephium.protocol.WireVersion
 import org.alephium.serde.Serde
 
-final case class Header(version: Version) extends AnyVal
+final case class Header(version: WireVersion)
 
 object Header {
-  implicit val serde: Serde[Header] = Version.serde
-    .validate(version =>
-      if (version.compatible(Version.release)) {
+  implicit val serde: Serde[Header] = WireVersion.serde
+    .validate(_version =>
+      if (_version == WireVersion.currentWireVersion) {
         Right(())
       } else {
-        Left(s"Invalid version: expect: $version, self: ${Version.release}")
+        Left(s"Invalid version: got ${_version}, expect: ${WireVersion.currentWireVersion.value}")
       }
     )
-    .xmap(Header.apply, _.version)
+    .xmap(apply, _.version)
 }
