@@ -16,6 +16,8 @@
 
 package org.alephium.protocol.vm
 
+import org.alephium.protocol.ALF
+import org.alephium.protocol.model.minimalGasPrice
 import org.alephium.serde.Serde
 import org.alephium.util.U256
 
@@ -30,4 +32,8 @@ final case class GasPrice(value: U256) extends Ordered[GasPrice] {
 
 object GasPrice {
   implicit val serde: Serde[GasPrice] = Serde.forProduct1(GasPrice.apply, _.value)
+
+  def validate(gasPrice: GasPrice): Boolean = {
+    gasPrice >= minimalGasPrice && gasPrice.value < ALF.MaxALFValue
+  }
 }
