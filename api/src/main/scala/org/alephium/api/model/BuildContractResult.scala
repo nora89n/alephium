@@ -18,11 +18,17 @@ package org.alephium.api.model
 
 import org.alephium.protocol.Hash
 import org.alephium.protocol.config.GroupConfig
-import org.alephium.protocol.model.UnsignedTransaction
+import org.alephium.protocol.model.{TxOutputRef, UnsignedTransaction}
 import org.alephium.serde.serialize
 import org.alephium.util.Hex
 
-final case class BuildContractResult(unsignedTx: String, hash: Hash, fromGroup: Int, toGroup: Int)
+final case class BuildContractResult(
+    unsignedTx: String,
+    hash: Hash,
+    contractId: Hash,
+    fromGroup: Int,
+    toGroup: Int
+)
 object BuildContractResult {
   def from(
       unsignedTx: UnsignedTransaction
@@ -30,6 +36,7 @@ object BuildContractResult {
     BuildContractResult(
       Hex.toHexString(serialize(unsignedTx)),
       unsignedTx.hash,
+      TxOutputRef.key(unsignedTx.hash, unsignedTx.fixedOutputs.length),
       unsignedTx.fromGroup.value,
       unsignedTx.toGroup.value
     )
