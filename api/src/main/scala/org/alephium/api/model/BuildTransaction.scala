@@ -29,6 +29,6 @@ final case class BuildTransaction(
     gas: Option[GasBox] = None,
     gasPrice: Option[GasPrice] = None,
     utxosLimit: Option[Int] = None
-) {
+) extends UtxoBasedModel {
   def fromAddress(): Address.Asset = Address.p2pkh(fromPublicKey)
 }
