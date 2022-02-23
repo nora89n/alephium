@@ -23,11 +23,13 @@ import org.alephium.util.TimeStamp
 
 trait NetworkConfigFixture { self =>
   def networkId: NetworkId
+  def lemanHardForkTimestamp: TimeStamp = TimeStamp.zero
 
   implicit lazy val networkConfig: NetworkConfig = new NetworkConfig {
-    val networkId: NetworkId              = self.networkId
-    val noPreMineProof: ByteString        = ByteString.empty
-    val lemanHardForkTimestamp: TimeStamp = TimeStamp.zero // enabled by default for all tests
+    val networkId: NetworkId       = self.networkId
+    val noPreMineProof: ByteString = ByteString.empty
+    val lemanHardForkTimestamp: TimeStamp =
+      self.lemanHardForkTimestamp // enabled by default for all tests
   }
 }
 
