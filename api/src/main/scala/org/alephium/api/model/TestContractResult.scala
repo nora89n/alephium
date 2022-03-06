@@ -22,5 +22,5 @@ final case class TestContractResult(
     returns: AVector[Val],
     gasUsed: Int,
     contracts: AVector[TestContract.ExistingContract],
-    outputs: AVector[Output]
+    assetOutputs: AVector[Output]
 )
