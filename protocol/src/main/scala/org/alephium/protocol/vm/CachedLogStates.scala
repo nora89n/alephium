@@ -25,24 +25,11 @@ final class CachedLogStates(
     val caches: mutable.LinkedHashMap[LogStatesId, Cache[LogStates]]
 ) extends CachedKV[LogStatesId, LogStates, Cache[LogStates]] {
   protected def getOptFromUnderlying(key: LogStatesId): IOResult[Option[LogStates]] = {
-    underlying.getOpt(key).map { valueOpt =>
-      valueOpt.foreach(value => caches.addOne(key -> Cached(value)))
-      valueOpt
-    }
+    CachedKV.getOptFromUnderlying(underlying, caches, key)
   }
 
   def persist(): IOResult[KeyValueStorage[LogStatesId, LogStates]] = {
-    underlying
-      .putBatch { putAccumulate =>
-        caches.foreach {
-          case (_, Cached(_))         => Right(())
-          case (key, Updated(value))  => putAccumulate(key, value)
-          case (key, Inserted(value)) => putAccumulate(key, value)
-          case (_, Removed()) =>
-            throw new RuntimeException("Unexpected `Remove` action in CachedLogStates")
-        }
-      }
-      .map(_ => underlying)
+    CachedKV.persist(underlying, caches)
   }
 
   def staging(): StagingLogStates = new StagingLogStates(this, mutable.LinkedHashMap.empty)
