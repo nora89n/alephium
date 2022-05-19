@@ -24,21 +24,24 @@ import org.alephium.serde.serialize
 import org.alephium.util.Hex
 
 final case class BuildExecuteScriptTxResult(
+    fromGroup: Int,
+    toGroup: Int,
     unsignedTx: String,
     gasAmount: GasBox,
     gasPrice: GasPrice,
-    txId: Hash,
-    group: Int
+    txId: Hash
 ) extends GasInfo
+    with ChainIndexInfo
 object BuildExecuteScriptTxResult {
   def from(
       unsignedTx: UnsignedTransaction
   )(implicit groupConfig: GroupConfig): BuildExecuteScriptTxResult =
     BuildExecuteScriptTxResult(
+      unsignedTx.fromGroup.value,
+      unsignedTx.toGroup.value,
       Hex.toHexString(serialize(unsignedTx)),
       unsignedTx.gasAmount,
       unsignedTx.gasPrice,
-      unsignedTx.hash,
-      unsignedTx.fromGroup.value
+      unsignedTx.hash
     )
 }
