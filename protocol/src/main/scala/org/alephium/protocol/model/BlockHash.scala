@@ -23,16 +23,16 @@ import org.alephium.serde.Serde
 
 final case class BlockHash(value: Blake3) extends AnyVal {
   def toHexString: String = value.toHexString
-  def shortHex: String = value.shortHex
-  def bytes: ByteString = value.bytes
+  def shortHex: String    = value.shortHex
+  def bytes: ByteString   = value.bytes
 }
 
 object BlockHash {
   implicit val serde: Serde[BlockHash] = Serde.forProduct1(BlockHash.apply, t => t.value)
 
-  val zero: BlockHash = BlockHash(Blake3.zero)
-  val length: Int = Blake3.length
-  def random: BlockHash = BlockHash(Blake3.random)
+  val zero: BlockHash     = BlockHash(Blake3.zero)
+  val length: Int         = Blake3.length
+  def random: BlockHash   = BlockHash(Blake3.random)
   def generate: BlockHash = BlockHash(Blake3.generate)
 
   def from(bytes: ByteString): Option[BlockHash] = {
