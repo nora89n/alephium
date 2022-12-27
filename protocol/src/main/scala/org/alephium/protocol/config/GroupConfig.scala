@@ -34,4 +34,7 @@ trait GroupConfig {
 
   lazy val cliqueChainIndexes: AVector[ChainIndex] =
     AVector.tabulate(chainNum)(ChainIndex.unsafe(_)(this))
+
+  lazy val cliqueGroupIndexes: AVector[GroupIndex] =
+    AVector.tabulate(groups)(GroupIndex.unsafe(_)(this))
 }
