@@ -16,9 +16,7 @@
 
 package org.alephium.api.model
 
-import org.alephium.api.{badRequest, Try}
-import org.alephium.protocol.config.BrokerConfig
-import org.alephium.protocol.model.{Address, BlockHash, ChainIndex, GroupIndex, TransactionId}
+import org.alephium.protocol.model.{Address, BlockHash, TransactionId}
 import org.alephium.util.AVector
 
 @SuppressWarnings(Array("org.wartremover.warts.DefaultArguments"))
@@ -30,37 +28,12 @@ final case class CallContract(
     callerAddress: Option[Address.Contract] = None,
     methodIndex: Int,
     args: Option[AVector[Val]] = None,
-    existingContracts: Option[AVector[Address.Contract]] = None,
+    interestedContracts: Option[AVector[Address.Contract]] = None,
     inputAssets: Option[AVector[TestInputAsset]] = None
-) {
-  def validate()(implicit brokerConfig: BrokerConfig): Try[GroupIndex] = {
-    for {
-      _ <-
-        if (GroupIndex.validate(group)) {
-          Right(())
-        } else {
-          Left(badRequest(s"Invalid group $group"))
-        }
-      addressGroup = address.groupIndex.value
-      _ <-
-        if (addressGroup == group) {
-          Right(())
-        } else {
-          Left(
-            badRequest(
-              s"Group mismatch: provided group is ${group}; group for $address is ${addressGroup}"
-            )
-          )
-        }
-      chainIndex = ChainIndex.unsafe(group, group)
-      _ <-
-        if (worldStateBlockHash.map(ChainIndex.from).getOrElse(chainIndex) != chainIndex) {
-          Left(badRequest(s"Invalid block hash $worldStateBlockHash"))
-        } else {
-          Right(())
-        }
-    } yield chainIndex.from
-  }
+) extends CallBase {
+  def fromAddress: Option[Address] = Some(address)
+  def allContractAddresses: AVector[Address.Contract] =
+    interestedContracts.getOrElse(AVector.empty) :+ address
 }
 
 final case class MultipleCallContract(calls: AVector[CallContract])
