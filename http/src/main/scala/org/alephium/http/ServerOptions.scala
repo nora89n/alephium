@@ -26,5 +26,6 @@ object ServerOptions extends DecodeFailureHandler {
       .decodeFailureHandler(
         myDecodeFailureHandler
       )
+      .metricsInterceptor(Metrics.prometheus.metricsInterceptor())
       .options
 }
