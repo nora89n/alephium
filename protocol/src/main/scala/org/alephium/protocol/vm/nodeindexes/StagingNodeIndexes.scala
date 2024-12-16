@@ -19,7 +19,7 @@ package org.alephium.protocol.vm.nodeindexes
 import org.alephium.io.StagingKVStorage
 import org.alephium.protocol.model.TxOutputRef
 import org.alephium.protocol.vm.event.StagingLog
-import org.alephium.protocol.vm.nodeindexes.NodeIndexesStorage.TxIdTxOutputLocators
+import org.alephium.protocol.vm.nodeindexes.TxIdTxOutputLocators
 import org.alephium.protocol.vm.subcontractindex.StagingSubContractIndex
 
 final case class StagingNodeIndexes(

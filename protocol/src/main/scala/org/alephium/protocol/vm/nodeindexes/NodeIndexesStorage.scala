@@ -17,41 +17,12 @@
 package org.alephium.protocol.vm.nodeindexes
 
 import org.alephium.io.KeyValueStorage
-import org.alephium.protocol.model.{BlockHash, TransactionId, TxOutputRef}
-import org.alephium.protocol.vm.{BlockEnv, TxEnv}
+import org.alephium.protocol.model.TxOutputRef
 import org.alephium.protocol.vm.event.LogStorage
-import org.alephium.protocol.vm.nodeindexes.NodeIndexesStorage.TxIdTxOutputLocators
 import org.alephium.protocol.vm.subcontractindex.SubContractIndexStorage
-import org.alephium.serde.{avectorSerde, intSerde, Serde}
-import org.alephium.util.AVector
 
 final case class NodeIndexesStorage(
     logStorage: LogStorage,
     txOutputRefIndexStorage: Option[KeyValueStorage[TxOutputRef.Key, TxIdTxOutputLocators]],
     subContractIndexStorage: Option[SubContractIndexStorage]
 )
-
-object NodeIndexesStorage {
-  type TxIndex              = Int
-  type TxOutputIndex        = Int
-  type TxOutputLocator      = (BlockHash, TxIndex, TxOutputIndex)
-  type TxIdTxOutputLocators = (TransactionId, AVector[TxOutputLocator])
-
-  implicit val txOutputLocatorSerde: Serde[TxOutputLocator] =
-    Serde.tuple3[BlockHash, Int, Int]
-
-  implicit val txIdBlockHashesSerde: Serde[TxIdTxOutputLocators] =
-    Serde.tuple2[TransactionId, AVector[TxOutputLocator]]
-
-  object TxOutputLocator {
-    def from(
-        blockEnv: BlockEnv,
-        txEnv: TxEnv,
-        txOutputIndex: TxOutputIndex
-    ): Option[TxOutputLocator] = {
-      for {
-        blockHash <- blockEnv.blockId
-      } yield (blockHash, txEnv.txIndex, txOutputIndex)
-    }
-  }
-}
