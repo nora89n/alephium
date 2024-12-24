@@ -17,7 +17,7 @@
 package org.alephium.api.model
 
 import org.alephium.protocol.model.{Address, BlockHash}
-import org.alephium.protocol.vm.{GasPrice, LockupScript, UnlockScript}
+import org.alephium.protocol.vm.GasPrice
 import org.alephium.util.AVector
 
 @SuppressWarnings(Array("org.wartremover.warts.DefaultArguments"))
@@ -26,11 +26,4 @@ final case class BuildGrouplessTransferTx(
     destinations: AVector[Destination],
     gasPrice: Option[GasPrice] = None,
     targetBlockHash: Option[BlockHash] = None
-) {
-  def lockPair: Either[String, (LockupScript.P2PK, UnlockScript)] = {
-    fromAddress.lockupScript match {
-      case lock: LockupScript.P2PK => Right((lock, UnlockScript.P2PK(lock.publicKey.keyType)))
-      case _ => Left(s"Invalid from address: $fromAddress, expected a groupless address")
-    }
-  }
-}
+) extends BuildGrouplessTx
