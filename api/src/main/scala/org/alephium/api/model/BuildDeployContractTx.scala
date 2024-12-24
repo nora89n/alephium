@@ -18,7 +18,6 @@ package org.alephium.api.model
 
 import akka.util.ByteString
 
-import org.alephium.api.{badRequest, Try}
 import org.alephium.protocol.model.{Address, BlockHash}
 import org.alephium.protocol.vm
 import org.alephium.protocol.vm.{GasBox, GasPrice, StatefulContract}
@@ -38,13 +37,7 @@ final case class BuildDeployContractTx(
     gasPrice: Option[GasPrice] = None,
     targetBlockHash: Option[BlockHash] = None
 ) extends BuildTxCommon.DeployContractTx
-    with BuildTxCommon.FromPublicKey {
-  def decodeBytecode(): Try[BuildDeployContractTx.Code] = {
-    deserialize[BuildDeployContractTx.Code](bytecode).left.map(serdeError =>
-      badRequest(serdeError.getMessage)
-    )
-  }
-}
+    with BuildTxCommon.FromPublicKey
 
 object BuildDeployContractTx {
   final case class Code(
