@@ -16,7 +16,7 @@
 package org.alephium.api.model
 
 import org.alephium.protocol.model
-import org.alephium.protocol.model.{Address, ContractId, ContractOutput}
+import org.alephium.protocol.model.{ContractId, ContractOutput}
 import org.alephium.protocol.vm.LockupScript
 import org.alephium.util.{AVector, U256}
 
@@ -40,17 +40,5 @@ object AssetState {
 
   def from(output: model.TxOutput): AssetState = {
     AssetState.from(output.amount, output.tokens.map(pair => Token(pair._1, pair._2)))
-  }
-}
-
-final case class AddressAssetState(address: Address, assetState: AssetState)
-
-object AddressAssetState {
-  def from(assetOutput: model.AssetOutput): AddressAssetState = {
-    AddressAssetState(Address.Asset(assetOutput.lockupScript), AssetState.from(assetOutput))
-  }
-
-  def from(output: model.TxOutput): AddressAssetState = {
-    AddressAssetState(Address.from(output.lockupScript), AssetState.from(output))
   }
 }
