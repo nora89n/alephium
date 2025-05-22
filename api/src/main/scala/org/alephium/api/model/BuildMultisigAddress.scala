@@ -20,13 +20,6 @@ import akka.util.ByteString
 
 import org.alephium.util.AVector
 
-sealed trait MultiSigType extends Product with Serializable
-
-object MultiSigType {
-  case object P2MPKH extends MultiSigType
-  case object P2HMPK extends MultiSigType
-}
-
 @SuppressWarnings(Array("org.wartremover.warts.DefaultArguments"))
 final case class BuildMultisigAddress(
     keys: AVector[ByteString],
