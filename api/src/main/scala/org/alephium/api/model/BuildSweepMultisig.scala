@@ -32,4 +32,4 @@ final case class BuildSweepMultisig(
     gasPrice: Option[GasPrice] = None,
     utxosLimit: Option[Int] = None,
     targetBlockHash: Option[BlockHash] = None
-)
+) extends BuildSweepCommon
